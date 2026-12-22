@@ -1,4 +1,12 @@
 (() => {
+  const splash = document.getElementById('siteSplash');
+  // Always begin at the top when the guide page opens or refreshes.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
+  window.addEventListener('load', () => {
+    window.scrollTo(0, 0);
+    window.setTimeout(() => splash?.classList.add('is-hidden'), 1500);
+  }, { once: true });
   const modal = document.getElementById('videoModal');
   const panel = modal.querySelector('.modal-panel');
   const holder = document.getElementById('modalVideo');
